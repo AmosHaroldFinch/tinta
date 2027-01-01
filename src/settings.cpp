@@ -815,7 +815,7 @@ void askAndRegisterFileAssociation(Settings& settings) {
             MB_YESNO | MB_ICONQUESTION);
         if (result == IDYES) {
             ShellExecuteW(nullptr, L"open",
-                L"ms-settings:defaultapps?registeredAppUser=Tinta%20Markdown%20Viewer",
+                L"ms-settings:defaultapps?registeredAppUser=Tinta",
                 nullptr, nullptr, SW_SHOWNORMAL);
         }
         settings.hasAskedFileAssociation = true;
