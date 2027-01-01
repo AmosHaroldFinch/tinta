@@ -28,11 +28,9 @@
 static const char* kSampleDocument = R"(# Tinta
 )";
 
-static const char* kMermaidTour = R"(# Tinta
-)";
 
-static const char* kMarkdownBasics = R"(# Tinta
-)";
+
+
 
 static std::string embeddedContent(const App& app, const char* source) {
     std::string content = source;
@@ -240,12 +238,7 @@ int startPageHitAt(const App& app, float x, float y) {
 }
 
 void startPageOpenEmbedded(App& app, HWND hwnd, int card) {
-    const std::string content = embeddedContent(app, card == 1 ? kMermaidTour
-                                                   : card == 2 ? kMarkdownBasics
-                                                               : kSampleDocument);
-    const char* titleKey = card == 1   ? "start.learn_mermaid"
-                           : card == 2 ? "start.learn_md"
-                                       : "start.learn_sample";
+    const std::string content = embeddedContent(app, kSampleDocument);
     auto result = parseDocument(app.parser, content, std::string_view{});
     if (!result.success) return;
     app.root = result.root;
@@ -268,7 +261,7 @@ void startPageOpenEmbedded(App& app, HWND hwnd, int card) {
     // empty tab brings it right back
     app.startPageEmbeddedOpen = true;
     tabsInit(app);
-    app.tabs[app.activeTab].title = tr(app, titleKey);
+    app.tabs[app.activeTab].title = L"Tinta";
     updateWindowTitle(app);
     InvalidateRect(hwnd, nullptr, FALSE);
 }
@@ -301,9 +294,6 @@ void renderStartPage(App& app) {
     D2D1_COLOR_F surface = themeUiPanel(th, th.isDark ? mixToward(th.background, text, 0.06f)
                                                       : mixToward(th.background, white, 0.60f));
     D2D1_COLOR_F surfaceBorder = themeUiBorder(th, withA(ink, th.isDark ? 0.12f : 0.14f));
-    D2D1_COLOR_F card = themeUiPanel(th, th.isDark ? mixToward(th.background, text, 0.05f)
-                                                   : mixToward(th.background, white, 0.55f));
-    D2D1_COLOR_F cardBorder = themeUiBorder(th, withA(ink, 0.10f));
     D2D1_COLOR_F chipBg = mixToward(th.background, text, 0.07f);
     D2D1_COLOR_F chipFg = withA(text, 0.60f);
     // A key chip on a button
@@ -322,10 +312,7 @@ void renderStartPage(App& app) {
     float H = (float)app.height;
 
     float contW = std::min(dpi(app, 820.0f), viewW - dpi(app, 48.0f));
-    bool twoCols = false;  // Keep the start page free of promotional/tutorial cards.
-    float rightW = twoCols ? dpi(app, 280.0f) : 0.0f;
-    float colGap = twoCols ? dpi(app, 36.0f) : 0.0f;
-    float leftW = contW - rightW - colGap;
+    float leftW = contW;
     float x0 = (viewW - contW) * 0.5f;
     float y0 = chrome + dpi(app, 64.0f);
 
@@ -546,88 +533,6 @@ void renderStartPage(App& app) {
             if (pathL) pathL->Release();
         }
         addHit(row.left, row.top, row.right, row.bottom, 10 + i);
-    }
-
-    // --- LEARN column
-    if (twoCols) {
-        float x1 = x0 + leftW + colGap;
-        // Level with the top of the page: its heading beside the icon
-        float ly = y0 + (heroH - iconSize) * 0.5f;
-        IDWriteTextLayout* learnH = spLayout(
-            app, tr(app, "start.learn"), 11.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD,
-            4096.0f, false, false, 1.5f);
-        DWRITE_TEXT_METRICS lhM = spMetrics(learnH);
-        spDraw(app, learnH, x1, ly, withA(text, 0.47f));
-        if (learnH) learnH->Release();
-        ly += lhM.height + dpi(app, 10.0f);
-
-        struct Card {
-            const wchar_t* ic;
-            const char* title;
-            const char* desc;
-        };
-        Card cards[4] = {
-            {L"\u270E", "start.learn_sample", "start.learn_sample_d"},
-            {L"\u25C8", "start.learn_mermaid", "start.learn_mermaid_d"},
-            {L"\u2318", "start.learn_md", "start.learn_md_d"},
-            {L"\u29C9", "start.learn_sheet", "start.learn_sheet_d"},
-        };
-        for (int i = 0; i < (app.readOnly ? 3 : 4); i++) {
-            float padX = dpi(app, 16.0f);
-            float padY = dpi(app, 14.0f);
-            IDWriteTextLayout* title = spLayout(app, tr(app, cards[i].title),
-                                                13.0f,
-                                                DWRITE_FONT_WEIGHT_SEMI_BOLD,
-                                                rightW - padX * 2.0f);
-            IDWriteTextLayout* desc = spLayout(app, tr(app, cards[i].desc),
-                                               12.0f,
-                                               DWRITE_FONT_WEIGHT_NORMAL,
-                                               rightW - padX * 2.0f, true);
-            DWRITE_TEXT_METRICS tm = spMetrics(title);
-            DWRITE_TEXT_METRICS dm = spMetrics(desc);
-            float cardH = padY + tm.height + dpi(app, 5.0f) + dm.height +
-                          padY;
-            D2D1_RECT_F r = D2D1::RectF(x1, ly, x1 + rightW, ly + cardH);
-            D2D1_ROUNDED_RECT rr =
-                D2D1::RoundedRect(r, dpi(app, 9.0f), dpi(app, 9.0f));
-            bool hov = app.startPageHover == 20 + i;
-            app.brush->SetColor(hov ? mixToward(card, ink, 0.03f) : card);
-            app.renderTarget->FillRoundedRectangle(rr, app.brush);
-            app.brush->SetColor(hov ? withA(ink, 0.20f) : cardBorder);
-            app.renderTarget->DrawRoundedRectangle(rr, app.brush, 1.0f);
-
-            IDWriteTextLayout* ic = spLayout(app, cards[i].ic, 14.0f,
-                                             DWRITE_FONT_WEIGHT_NORMAL,
-                                             4096.0f);
-            DWRITE_TEXT_METRICS im = spMetrics(ic);
-            spDraw(app, ic, x1 + padX,
-                   ly + padY + (tm.height - im.height) * 0.5f, accent);
-            if (ic) ic->Release();
-            spDraw(app, title, x1 + padX + im.width + dpi(app, 9.0f),
-                   ly + padY, themeUiHeading(th));
-            if (title) title->Release();
-            spDraw(app, desc, x1 + padX, ly + padY + tm.height + dpi(app, 5.0f),
-                   withA(ink, 0.52f));
-            if (desc) desc->Release();
-            addHit(r.left, r.top, r.right, r.bottom, 20 + i);
-            ly += cardH + dpi(app, 10.0f);
-        }
-
-        // All shortcuts ?
-        ly += dpi(app, 4.0f);
-        IDWriteTextLayout* sc = spLayout(app, tr(app, "start.shortcuts"),
-                                         12.0f, DWRITE_FONT_WEIGHT_NORMAL,
-                                         4096.0f);
-        DWRITE_TEXT_METRICS scM = spMetrics(sc);
-        bool hov = app.startPageHover == 5;
-        spDraw(app, sc, x1, ly, withA(text, hov ? 0.75f : 0.45f));
-        if (sc) sc->Release();
-        spChip(app, keyLabel(app.keymap[KA_HELP]),
-               x1 + scM.width + dpi(app, 8.0f), ly + scM.height * 0.5f,
-               chipBg, chipFg);
-        addHit(x1, ly - dpi(app, 4.0f),
-               x1 + scM.width + dpi(app, 8.0f) + dpi(app, 24.0f),
-               ly + scM.height + dpi(app, 4.0f), 5);
     }
 
     // --- Drop hint, centered at the bottom
