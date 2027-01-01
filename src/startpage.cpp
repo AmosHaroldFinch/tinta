@@ -25,185 +25,13 @@
 
 // The old bare-launch tutorial, now behind the "Sample document" card
 // (and still the fallback when a requested file cannot be loaded)
-static const char* kSampleDocument = R"(# Welcome to Tinta
-
-Use this sample to explore Markdown and Mermaid features.
-
-## Getting Started
-
-- **Drag & drop** a `.md` or `.mmd` file onto this window
-- Press **B** to browse and open files from a folder
-- Or run `tinta.exe readme.md` from the command line
-- Press **?** for all available keyboard shortcuts
-
-## Features
-
-- 10 beautiful themes — press **T** to choose
-- Native Mermaid flowchart rendering for `.mmd` files
-- Edit mode with live preview — press **{{EDIT_KEY}}** to edit an untitled copy
-- Search — press **F**
-- Table of contents — press **Tab**
-- Text selection and copy
-- Syntax highlighting in code blocks for C/C++, C#, Python, JavaScript/TypeScript, Rust, Go, Bash, SQL, PowerShell, Java, PHP, HTML/XML, CSS, YAML, and Markdown
-
-## Code Example
-
-```cpp
-int main() {
-    printf("Hello, World!\n");
-    return 0;
-}
-```
-
-## Keyboard Shortcuts
-
-Press **?** at any time to see all shortcuts.
-
-### Navigation
-
-- **J / K** - Scroll down / up
-- **Space / PgDn** - Page down
-- **PgUp** - Page up
-- **Home / End** - Jump to start / end
-- **Ctrl+Scroll** - Zoom in / out
-
-### View
-
-- **F** or **Ctrl+F** - Search
-- **Enter** - Next search match
-- **B** - Toggle folder browser
-- **Tab** - Toggle table of contents
-- **T** - Theme chooser
-- **S** - Toggle stats
-
-### Editing
-
-- **{{EDIT_KEY}}** - Enter edit mode
-- **Ctrl+S** - Save (in edit mode)
-- **ESC ESC** - Exit edit mode
-
-### General
-
-- **Ctrl+A** - Select all
-- **Ctrl+C** - Copy selection
-- **ESC** - Close overlay / Quit
-- **Q** - Quit
+static const char* kSampleDocument = R"(# Tinta
 )";
 
-static const char* kMermaidTour = R"(# Mermaid diagrams
-
-Tinta renders **22 diagram families natively** from plain text. A diagram
-is just a fenced code block with the `mermaid` language tag — edit the
-text, save, and the picture follows.
-
-## Flowchart
-
-```mermaid
-flowchart LR
-    A[Write text] --> B{Looks right?}
-    B -->|Yes| C[Ship it]
-    B -->|No| D[Tweak and save]
-    D --> A
-```
-
-## Sequence
-
-```mermaid
-sequenceDiagram
-    participant You
-    participant Tinta
-    You->>Tinta: Save the file
-    Tinta-->>You: Re-renders instantly
-    You->>Tinta: Press {{EDIT_KEY_PLAIN}} to edit
-    Tinta-->>You: Live preview beside the text
-```
-
-## Pie
-
-```mermaid
-pie title Where the bytes go
-    "Rendering" : 62
-    "Parsing" : 23
-    "Everything else" : 15
-```
-
-## Gantt
-
-```mermaid
-gantt
-    title A tiny plan
-    dateFormat YYYY-MM-DD
-    section Draft
-    Write outline   :done, a, 2026-08-20, 2d
-    Fill sections   :active, b, after a, 3d
-    section Review
-    Read-through    :c, after b, 1d
-```
-
-## And more
-
-Class, state, ER, gitGraph, mindmap, timeline, journey, quadrant and XY
-charts all render the same way. A file ending in `.mmd` opens straight
-as a diagram — no fences needed.
-
-A `.puml` or `.plantuml` file opens straight as a diagram too — it
-renders through the PlantUML tool configured in Settings.
+static const char* kMermaidTour = R"(# Tinta
 )";
 
-static const char* kMarkdownBasics = R"(# Markdown basics
-
-Everything Tinta renders, in two minutes. Press **{{EDIT_KEY}}** to edit an
-untitled copy and watch the preview follow your keystrokes. Save it with
-**Ctrl+S** to a file of your own; the built-in example stays unchanged.
-
-## Emphasis
-
-**Bold**, *italic*, ~~strikethrough~~, ==highlight==, `inline code`,
-x^2^ superscript and H~2~O subscript. Emoji shortcodes work too: :rocket: :tada:
-
-## Lists
-
-- Bullets with `-`, `*` or `+`
-- Press Enter and the list continues by itself
-    - Indent a level with Tab
-
-1. Ordered lists number themselves
-2. The editor increments on Enter
-
-- [x] Task lists render as real checkboxes
-- [ ] Click one in the viewer to flip it on disk
-
-## Table
-
-| Syntax | Renders as |
-|---|---|
-| `**bold**` | **bold** |
-| `*italic*` | *italic* |
-| `==mark==` | ==mark== |
-
-## Code
-
-```python
-def greet(name):
-    return f"Hello, {name}!"
-```
-
-## Quotes and alerts
-
-> A plain blockquote.
-
-> [!TIP]
-> GitHub-style alerts render with their icon and tint.
-
-## Links
-
-Plain URLs autolink, `[text](url)` works, and so do [[wiki links]] and
-bare file references like notes.md — live ones open in a tab, missing
-ones offer to create the file.
-
-## Math
-
-Inline $E = mc^2$ and block math render natively.
+static const char* kMarkdownBasics = R"(# Tinta
 )";
 
 static std::string embeddedContent(const App& app, const char* source) {
@@ -494,7 +322,7 @@ void renderStartPage(App& app) {
     float H = (float)app.height;
 
     float contW = std::min(dpi(app, 820.0f), viewW - dpi(app, 48.0f));
-    bool twoCols = contW >= dpi(app, 640.0f);
+    bool twoCols = false;  // Keep the start page free of promotional/tutorial cards.
     float rightW = twoCols ? dpi(app, 280.0f) : 0.0f;
     float colGap = twoCols ? dpi(app, 36.0f) : 0.0f;
     float leftW = contW - rightW - colGap;
@@ -506,7 +334,7 @@ void renderStartPage(App& app) {
             {D2D1::RectF(l + viewX, t, r + viewX, b), id});
     };
 
-    // --- Hero: icon, wordmark, version, tagline
+    // --- Application name only
     IDWriteTextLayout* wm = spLayout(app, L"Tinta", 38.0f,
                                      DWRITE_FONT_WEIGHT_EXTRA_BOLD, 4096.0f,
                                      false, false, -1.0f);
@@ -521,32 +349,13 @@ void renderStartPage(App& app) {
     }
     float wmX = x0 + iconSize + dpi(app, 14.0f);
     spDraw(app, wm, wmX, y0 + (heroH - wmM.height) * 0.5f, heading);
-    wchar_t ver[32];
-    swprintf_s(ver, _countof(ver), L"v%d.%d.%d", TINTA_VERSION_MAJOR,
-               TINTA_VERSION_MINOR, TINTA_VERSION_PATCH);
-    IDWriteTextLayout* verL = spLayout(app, ver, 12.0f,
-                                       DWRITE_FONT_WEIGHT_NORMAL, 4096.0f);
-    DWRITE_TEXT_METRICS verM = spMetrics(verL);
-    // Sits on the wordmark baseline, a step to the right
-    spDraw(app, verL, wmX + wmM.width + dpi(app, 14.0f),
-           y0 + (heroH - wmM.height) * 0.5f + wmM.height - verM.height -
-               dpi(app, 6.0f),
-           withA(text, 0.42f));
-    if (verL) verL->Release();
     if (wm) wm->Release();
-
-    IDWriteTextLayout* tag = spLayout(app, tr(app, "start.tagline"), 13.0f,
-                                      DWRITE_FONT_WEIGHT_NORMAL, leftW);
-    DWRITE_TEXT_METRICS tagM = spMetrics(tag);
-    float tagY = y0 + heroH + dpi(app, 6.0f);
-    spDraw(app, tag, x0, tagY, withA(text, 0.56f));
-    if (tag) tag->Release();
 
     // --- Action buttons, two by two and as wide as the column: opening
     // what exists (Open a file, the accent, and Browse) over making
     // something new (New document, New sheet). One column when two would
     // not fit side by side.
-    float btnY = tagY + tagM.height + dpi(app, 26.0f);
+    float btnY = y0 + heroH + dpi(app, 26.0f);
     float btnH = dpi(app, 38.0f);
     float btnGap = dpi(app, 8.0f);
     struct Btn {
