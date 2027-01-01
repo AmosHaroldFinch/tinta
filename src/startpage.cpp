@@ -27,7 +27,7 @@
 // (and still the fallback when a requested file cannot be loaded)
 static const char* kSampleDocument = R"(# Welcome to Tinta
 
-**Tinta** is a fast, lightweight Markdown and Mermaid viewer for Windows.
+Use this sample to explore Markdown and Mermaid features.
 
 ## Getting Started
 
