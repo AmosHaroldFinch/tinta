@@ -798,6 +798,22 @@ void openDefaultAppsSettings() {
     ShellExecuteW(nullptr, L"open", L"ms-settings:defaultapps", nullptr, nullptr, SW_SHOWNORMAL);
 }
 
+static void cleanFileAssociationDisplayMetadata() {
+    HKEY hKey;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Classes\\Tinta.MarkdownFile",
+                      0, KEY_SET_VALUE, &hKey) == ERROR_SUCCESS) {
+        const wchar_t* name = L"Tinta";
+        RegSetValueExW(hKey, nullptr, 0, REG_SZ, (const BYTE*)name,
+                       (DWORD)((wcslen(name) + 1) * sizeof(wchar_t)));
+        RegCloseKey(hKey);
+    }
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Tinta\\Capabilities",
+                      0, KEY_SET_VALUE, &hKey) == ERROR_SUCCESS) {
+        RegDeleteValueW(hKey, L"ApplicationDescription");
+        RegCloseKey(hKey);
+    }
+}
+
 void askAndRegisterFileAssociation(Settings& settings) {
     int lang = settingsLanguageIndex(settings);
     if (isRunningPackaged()) {
@@ -822,6 +838,8 @@ void askAndRegisterFileAssociation(Settings& settings) {
         saveSettings(settings);
         return;
     }
+    // Migrate existing registrations so Explorer shows only the app name.
+    cleanFileAssociationDisplayMetadata();
     if (settings.hasAskedFileAssociation) {
         if (hasRegisteredFileAssociation(L".md") &&
             (!hasRegisteredFileAssociation(L".mmd") ||
