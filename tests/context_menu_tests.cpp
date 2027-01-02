@@ -24,8 +24,8 @@ int main() {
     check(!contextMenuItemEnabled(app, CTX_PRINT), "launcher cannot print");
     check(!contextMenuItemEnabled(app, CTX_EXPORT), "launcher cannot export");
     check(!contextMenuItemEnabled(app, CTX_COPY_PATH), "launcher has no file path to copy");
-    check(nextContextMenuItem(app, CTX_OPEN, 1) == CTX_SAVE,
-          "keyboard advances through the remaining document commands");
+    check(nextContextMenuItem(app, CTX_OPEN, 1) == CTX_EXIT,
+          "keyboard skips unavailable save commands in the launcher");
     check(nextContextMenuItem(app, CTX_QUICK_NOTE, -1) == CTX_EXIT,
           "keyboard wraps to the last action");
     app.contextMenuKeyboard = true;
@@ -52,7 +52,8 @@ int main() {
     check(!contextMenuItemEnabled(app, CTX_COPY_PATH), "untitled editor cannot copy a path");
     check(contextMenuItemEnabled(app, CTX_SAVE) && contextMenuItemEnabled(app, CTX_SAVE_AS),
           "untitled editor can save and save as");
-    check(std::none_of(contextMenuEntries(app).begin(), contextMenuEntries(app).end(),
+    const auto applicationEntries = contextMenuEntries(app);
+    check(std::none_of(applicationEntries.begin(), applicationEntries.end(),
                        [](const ContextMenuEntry& entry) { return entry.action == CTX_PRINT || entry.action == CTX_EXPORT; }),
           "printing and exporting are excluded from the minimal application menu");
     check(appMenuButtonAt(app, 46, 20), "editor logo uses the full rail width");
