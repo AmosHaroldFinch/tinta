@@ -11,32 +11,19 @@ const std::vector<ContextMenuEntry>& contextMenuEntries(const App& app) {
     static const std::vector<ContextMenuEntry> document = {
         {CTX_COPY, "ctx.copy", L"Ctrl+C", false},
         {CTX_SELECT_ALL, "ctx.select_all", L"Ctrl+A", false},
-        {CTX_ANNOTATE, "ctx.annotate", L"", true},
-        {CTX_NEW, "ctx.new", L"", false},
-        {CTX_PRINT, "ctx.print", L"Ctrl+P", false},
-        {CTX_EXPORT, "ctx.export", L"", false},
-        {CTX_AS_SHEET, "ctx.as_sheet", L"", false},
         {CTX_EDIT, "ctx.edit", L"", false},
         {CTX_SEARCH, "ctx.search", L"", false},
         {CTX_FOLD_ALL, "ctx.fold_all", L"", false},
         {CTX_TOC, "ctx.toc", L"", true},
         {CTX_BROWSE, "ctx.browse", L"", false},
         {CTX_COPY_PATH, "tab.menu.copy_path", L"", false},
-        {CTX_REVEAL, "ctx.reveal", L"", true},
-        {CTX_THEME, "ctx.theme", L"", false},
-        {CTX_SETTINGS, "ctx.settings", L"Ctrl+,", false},
-        {CTX_HELP, "ctx.help", L"", false},
+        {CTX_REVEAL, "ctx.reveal", L"", false},
     };
     static const std::vector<ContextMenuEntry> application = {
         {CTX_QUICK_NOTE, "ctx.new", L"Ctrl+N", false},
         {CTX_OPEN, "ctx.open", L"Ctrl+O", false},
         {CTX_SAVE, "ctx.save", L"Ctrl+S", false},
         {CTX_SAVE_AS, "ctx.save_as", L"Ctrl+Shift+S", true},
-        {CTX_PRINT, "ctx.print", L"Ctrl+P", false},
-        {CTX_EXPORT, "ctx.export", L"", true},
-        {CTX_THEME, "ctx.theme", L"", false},
-        {CTX_SETTINGS, "ctx.settings", L"Ctrl+,", false},
-        {CTX_HELP, "ctx.help", L"", true},
         {CTX_EXIT, "ctx.exit", L"Alt+F4", false},
     };
     static const std::vector<ContextMenuEntry> editingApplication = [] {
