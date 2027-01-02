@@ -2484,7 +2484,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
         app.startPageShowing = true;
     };
 
-    bool shouldPersistRecent = false;
     if (quickNote) {
         // Untitled quick note: an empty document, no backing file
         loadDocumentContent(std::string(), {});
@@ -2493,7 +2492,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
             app.currentFile = inputFile;
             app.focusMermaidOnNextLayout = isMermaidDocumentPath(inputFile) ||
                                            isPlantUmlDocumentPath(inputFile);
-            shouldPersistRecent = true;
         } else {
             // The file is gone or cannot be read: the zoom it was last
             // read at, taken before the formats were made, is not the
