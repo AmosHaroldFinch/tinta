@@ -2658,9 +2658,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
         int ignored = 0;
         settingsGiveThemes(savedSettings, ignored, app.lightThemeIndex, app.darkThemeIndex);
     }
-    if (shouldPersistRecent) {
-        persistRecentFile(app.currentFile);
-    }
     if (deferSessionSeed && !app.currentFile.empty()) {
         SessionTabs session = sessionToReopen(savedSettings);
         if (!session.paths.empty()) {
