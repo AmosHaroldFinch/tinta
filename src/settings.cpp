@@ -157,13 +157,6 @@ void saveSettings(const Settings& settings) {
         }
     }
 
-    if (!settings.recentFiles.empty()) {
-        // Recently opened files for the start page, most recent first
-        file << "[Recent]\n";
-        for (const auto& recent : settings.recentFiles) {
-            file << "recent=" << recent.when << "|" << recent.path << "\n";
-        }
-    }
 
     if (!settings.readingPositions.empty()) {
         file << "[Positions]\n";
@@ -293,23 +286,7 @@ void persistAlwaysOnTop(const App& app) {
 // Start page recents: every successful document open moves (or inserts)
 // its path at the head of the [Recent] list
 void persistRecentFile(const std::string& path) {
-    if (path.empty()) return;
-    Settings settings = loadSettings();
-    auto& list = settings.recentFiles;
-    for (size_t i = 0; i < list.size(); i++) {
-        if (_stricmp(list[i].path.c_str(), path.c_str()) == 0) {
-            list.erase(list.begin() + i);
-            break;
-        }
-    }
-    FILETIME ft;
-    GetSystemTimeAsFileTime(&ft);
-    ULARGE_INTEGER now;
-    now.LowPart = ft.dwLowDateTime;
-    now.HighPart = ft.dwHighDateTime;
-    list.insert(list.begin(), {now.QuadPart, path});
-    if (list.size() > 10) list.resize(10);
-    saveSettings(settings);
+    (void)path;
 }
 
 void clearRecentFiles() {
