@@ -1,113 +1,32 @@
-<div align="center">
-  <img src="resources/tinta.ico" width="80" alt="">
-  <h1>Tinta</h1>
-  <p><em>Markdown, distilled.</em></p>
-  <p>A native Markdown viewer and editor for Windows</p>
+# Tinta（个人精简版）
 
-  <p>
-    <a href="https://apps.microsoft.com/detail/9MZ5MZ3L9RKF">
-      <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get Tinta from the Microsoft Store">
-    </a>
-  </p>
+Windows 原生 Markdown 阅读与编辑工具。
 
-  <a href="https://github.com/oipoistar/tinta/releases/latest">
-    <img src="https://img.shields.io/github/v/release/oipoistar/tinta?label=Portable&style=for-the-badge&color=1a1a2e" alt="Portable download">
-  </a>
-  <a href="https://tinta.cc">
-    <img src="https://img.shields.io/badge/website-tinta.cc-8b4513?style=for-the-badge" alt="Website">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="MIT License">
-  </a>
-</div>
+## 核心功能
 
-Open a README, follow links across a project or edit a note with a live preview.
-Tinta draws text and diagrams with DirectWrite and Direct2D. The portable app
-is a single executable of about **5 MB**.
+- 打开、阅读 Markdown 文件。
+- 编辑 Markdown 文件并实时预览。
+- 保存文件及处理未保存修改。
+- 支持简体中文界面。
 
-**[User manual](MANUAL.md)** · [Keyboard shortcuts](MANUAL.md#keyboard-shortcuts) · [Themes](THEMES.md) · [Changelog](CHANGELOG.md)
+## 使用
 
-<p align="center">
-  <img src="https://tinta.cc/img/screenshots/paper.png" width="49%" alt="Tinta in the light Paper theme">
-  <img src="https://tinta.cc/img/screenshots/midnight.png" width="49%" alt="Tinta in the dark Midnight theme">
-</p>
+- 将 Markdown 文件拖入窗口打开。
+- 使用 Ctrl+O 打开文件。
+- 使用 Ctrl+S 保存编辑内容。
+- 使用窗口内的阅读/编辑切换功能。
 
-## Install
+## 本地构建
 
-Get the signed, auto-updating build from the [Microsoft Store](https://apps.microsoft.com/detail/9MZ5MZ3L9RKF) or install it with WinGet.
-
-```powershell
-winget install "Tinta Markdown Viewer" -s msstore
-```
-
-For the **portable** version, download `tinta.exe` from the [latest release](https://github.com/oipoistar/tinta/releases/latest). Windows may show a SmartScreen prompt on first launch.
-
-[Scoop](https://scoop.sh) users can install from Tinta’s bucket.
-
-```powershell
-scoop bucket add tinta https://github.com/oipoistar/scoop-bucket
-scoop install tinta
-```
-
-## Features
-
-- **Read** with a live table of contents, folding sections and search across tabs and folders.
-- **Write** directly on the rendered page or edit Markdown beside a synchronized preview.
-- **Review** passages with inline notes and copy the feedback for a coding agent.
-- **Map ideas** with Mermaid diagrams or connect Markdown notes on a [Sheet](docs/sheets.md).
-- **Export** equations, citations, tables and diagrams to PDF, HTML or Word.
-
-## Performance
-
-| | Tinta | Typora | Obsidian | VS Code |
-| --- | --- | --- | --- | --- |
-| Startup | **62.6 ms** | ~1.5 s | ~3 s | ~2 s |
-| App size | **5.4 MB** | ~90 MB | ~250 MB | ~350 MB |
-| Runtime | **Native Direct2D** | Electron | Electron | Electron |
-
-Tinta’s [startup time](tests/reader-memory-validation.md#speed-checks) is the median
-time to the first visible frame across 11 launches of a short note on Windows x64
-(Ryzen 9 9950X). App size refers to Tinta’s portable executable. The other apps’ figures
-are [earlier estimates](https://github.com/oipoistar/tinta/blob/b9f4708fc46b32461b9f760fd9ddd835d46d4ea2/README.md#why-tinta)
-and were not measured in this test.
-
-## Usage
-
-Drop a file onto Tinta or run it from the folder containing `tinta.exe`.
-
-```powershell
-.\tinta.exe "meeting notes.md"
-.\tinta.exe diagram.mmd
-.\tinta.exe --new
-.\tinta.exe --read-only "meeting notes.md"
-.\tinta.exe -l document.md    # Light theme
-.\tinta.exe -s document.md    # Show statistics
-```
-
-## File association
-
-On first launch, Tinta offers to open **Windows Settings → Apps → Default apps**.
-Choose Tinta for `.md`, `.markdown`, `.mmd`, `.puml` or `.plantuml`.
-To register the portable executable later, run the following from its folder.
-
-```powershell
-.\tinta.exe /register
-```
-
-## Building
-
-On Windows, install Visual Studio 2022 or later with the C++ desktop tools,
-Git and CMake 3.22 or later. Run these commands from the repository root.
+构建环境：Windows、Visual Studio 2022（C++ 桌面开发工具）及 CMake 3.22 或更高版本。
 
 ```powershell
 cmake -S . -B build -A x64
 cmake --build build --config Release --target tinta
 ```
 
-CMake fetches [MD4C](https://github.com/mity/md4c), [RE2](https://github.com/google/re2) and
-[Abseil](https://github.com/abseil/abseil-cpp) during configuration.
-The executable is `build\Release\tinta.exe`.
+生成文件：`build\\Release\\tinta.exe`。
 
-## License
+## 许可
 
-[MIT](LICENSE)
+本项目沿用原仓库的 MIT License。
