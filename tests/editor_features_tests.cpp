@@ -441,13 +441,14 @@ void railNumberButton(App& app) {
         for (int h : {900, 600, 540}) {
             app.height = h;
             paintRail();
-            // The Cite button is the last of the tools
-            const D2D1_RECT_F image = hit(22), last = hit(24), export_ = hit(23), first = hit(1);
-            check(last.top >= image.bottom, "the Cite button comes after the picture button");
-            check((export_.bottom > export_.top) == foot, "the foot shows Pandoc's export button only when it is found");
-            const float limit = foot ? export_.top - dpi(app, 8.0f) : (float)h;
-            check(last.bottom > last.top && last.bottom <= limit + 0.5f,
-                  "the rail's last button stays above its foot and the window's bottom");
+            // The minimal Markdown rail ends with image insertion; citation
+            // and Pandoc export controls are intentionally absent.
+            const D2D1_RECT_F image = hit(22), cite = hit(24), export_ = hit(23), first = hit(1);
+            check(image.bottom > image.top && cite.bottom == cite.top,
+                  "image insertion remains and citation controls are absent");
+            check(export_.bottom == export_.top, "Pandoc export controls are absent");
+            check(image.bottom <= (float)h + 0.5f,
+                  "the rail's last Markdown tool stays inside the window");
             check(first.bottom - first.top >= dpi(app, 24.0f) - 0.5f, "a short window's buttons stay a finger wide");
             const std::string name = "rail-" + std::to_string(h) + (foot ? "-pandoc" : "") + ".png";
             check(saveFramePreview(app, std::filesystem::current_path() / name, [&] { renderEditRail(app); }),
