@@ -617,17 +617,6 @@ Settings loadSettings() {
             if (!value.empty() && settings.sessionPinned.size() < 64) {
                 settings.sessionPinned.emplace_back(value);
             }
-        } else if (key == "recent") {
-            // when(FILETIME)|path, most recent first
-            size_t sep = value.find('|');
-            if (sep != std::string_view::npos && sep + 1 < value.size() &&
-                settings.recentFiles.size() < 10) {
-                unsigned long long when = 0;
-                std::string_view recentPath = value.substr(sep + 1);
-                if (parseUllPrefix(value.substr(0, sep), when) && !recentPath.empty()) {
-                    settings.recentFiles.push_back({when, std::string(recentPath)});
-                }
-            }
         } else if (key == "pos") {
             // New format: scrollY|zoom|path; legacy: scrollY|path
             size_t sep = value.find('|');
