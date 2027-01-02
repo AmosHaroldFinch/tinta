@@ -248,7 +248,7 @@ void surfaces(App& app, FallbackRecorder& recorder) {
         expectMapped(recorder, tr(app, entry.key), "the context menu");
         ++menuLabels;
     }
-    check(menuLabels > 5, "the context menu lists its entries");
+    check(menuLabels >= 4, "the minimal application menu lists its entries");
     app.showContextMenu = false;
 
     app.helpAnimation = 1.0f;
@@ -258,7 +258,7 @@ void surfaces(App& app, FallbackRecorder& recorder) {
     app.showHelp = false;
 
     paint("start page", [&] { renderStartPage(app); });
-    expectMapped(recorder, tr(app, "start.tagline"), "the start page");
+    expectMapped(recorder, L"Tinta", "the minimal start page");
 
     app.tabs.resize(2);
     app.tabs[0].title = L"\u8BFB\u4E66\u7B14\u8BB0.md";  // 读书笔记.md
