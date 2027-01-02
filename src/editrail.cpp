@@ -119,13 +119,8 @@ static const RailBtn kBlockBtns[] = {
 static const RailBtn kInsertBtns[] = {
     {20, L"\u229E", 13.0f, DWRITE_FONT_WEIGHT_NORMAL,
      DWRITE_FONT_STYLE_NORMAL, L"Segoe UI", false, "rail.table", L""},
-    {21, L"\u25C8", 13.0f, DWRITE_FONT_WEIGHT_NORMAL,
-     DWRITE_FONT_STYLE_NORMAL, L"Segoe UI", false, "rail.diagram", L""},
     {22, L"\U0001F5BC", 12.0f, DWRITE_FONT_WEIGHT_NORMAL,
      DWRITE_FONT_STYLE_NORMAL, L"Segoe UI", false, "rail.image", L""},
-    // A citation: Zotero's picker, or [@ and the bibliography's keys
-    {24, L"@", 13.5f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL,
-     L"Segoe UI", false, "rail.cite", L""},
 };
 // Source | Live (docs/live-editor.md): the pill at the rail's top
 static const RailBtn kModeBtns[] = {
@@ -274,7 +269,7 @@ void renderEditRail(App& app) {
 
     // Tool groups: text style, blocks, insert. A window too short for them
     // sets them closer, down to 26 DIP apart, so the last stays above the foot
-    const bool foot = pandocAvailable(app);
+    const bool foot = false; // Export tools are excluded from this private Markdown build.
     const float room = H - y - dpi(app, 30.0f) - dpi(app, foot ? 60.0f : 8.0f);
     const size_t count = std::size(kTextBtns) + std::size(kBlockBtns) + std::size(kInsertBtns);
     const float pitch = std::clamp(room / (float)count, dpi(app, 26.0f), dpi(app, 34.0f));
