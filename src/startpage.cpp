@@ -385,16 +385,13 @@ static std::wstring relativeWhen(App& app, unsigned long long when) {
 // --- State ---------------------------------------------------------------
 
 bool startPageActive(const App& app) {
-    return app.currentFile.empty() && !app.editMode &&
-           !app.startPageEmbeddedOpen;
+    (void)app;
+    return false;
 }
 
 void startPageSeedRecents(App& app, const Settings& settings) {
+    (void)settings;
     app.startPageRecents.clear();
-    app.startPageRecents.reserve(settings.recentFiles.size());
-    for (const auto& recent : settings.recentFiles) {
-        app.startPageRecents.push_back({recent.path, recent.when});
-    }
 }
 
 void startPageRefreshRecents(App& app) {
