@@ -2231,10 +2231,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
     app.browserPinned = savedSettings.browserPinned;
     app.tocWidth = savedSettings.tocWidth;
     app.browserWidth = savedSettings.browserWidth;
-    app.languageSetting = savedSettings.language == "auto"
-        ? -1 : languageIndexById(savedSettings.language);
-    app.currentLanguageIndex = app.languageSetting >= 0
-        ? app.languageSetting : detectSystemLanguage();
+    // This private build ships one interface language: Simplified Chinese.
+    // Ignore any language preference left by the upstream application.
+    app.languageSetting = 1;
+    app.currentLanguageIndex = 1;
     app.keyOverrides = savedSettings.keyOverrides;
     applyKeymap(app, savedSettings);
 
